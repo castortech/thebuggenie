@@ -686,11 +686,11 @@
 
         protected function _initializeColumns()
         {
-            if ($this->_columns != null)
-            {
+            // if ($this->_columns != null)
+            // {
                 if (!is_array($this->_columns))
                 {
-                    if (!strlen($this->_columns))
+                    if (!strlen($this->_columns ?? ''))
                     {
                         if ($columns = \thebuggenie\core\framework\Settings::get('search_scs_'.$this->getTemplateName(), 'core', null, framework\Context::getUser()->getID()))
                             $this->_columns = explode(',', $columns);
@@ -702,7 +702,7 @@
                         $this->_columns = explode(',', $this->_columns);
                     }
                 }
-            }
+            // }
         }
 
         /**

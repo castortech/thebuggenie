@@ -36,7 +36,7 @@
         
         protected static $_categorized_entries = array();
 
-        protected static $_loglevel = 1;
+        protected static $_loglevel = 0;
 
         protected static $_cli_log_to_screen_in_debug_mode = false;
 
@@ -57,7 +57,8 @@
                 \thebuggenie\core\framework\cli\Command::cli_echo(" [{$category}] ", 'green', 'bold');
                 \thebuggenie\core\framework\cli\Command::cli_echo("$message\n");
             }
-            if (self::$_logonajaxcalls || Context::getRequest()->isAjaxCall())
+            //if (self::$_logonajaxcalls || Context::getRequest()->isAjaxCall())
+            if (true)
             {
                 if (self::$_logfile !== null)
                 {

@@ -75,15 +75,8 @@
             {
                 try
                 {
-                    if (framework\Context::getModule('mailing')->sendTestEmail($email_to))
-                    {
-                        framework\Context::setMessage('module_message', framework\Context::getI18n()->__('The email was successfully accepted for delivery'));
-                    }
-                    else
-                    {
-                        framework\Context::setMessage('module_error', framework\Context::getI18n()->__('The email was not sent'));
-                        framework\Context::setMessage('module_error_details', framework\Logging::getMessagesForCategory('mailing', framework\Logging::LEVEL_NOTICE));
-                    }
+                    framework\Context::getModule('mailing')->sendTestEmail($email_to);
+                    framework\Context::setMessage('module_message', framework\Context::getI18n()->__('The email was successfully accepted for delivery'));
                 }
                 catch (\Exception $e)
                 {

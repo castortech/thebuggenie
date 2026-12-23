@@ -15,8 +15,9 @@ Options +FollowSymlinks
     #
     # Rewrite Base /dev/thebuggenie
     #
-    RewriteBase /
-
+    # RewriteBase /
+    RewriteBase /thebuggenie/public/
+    
     # Try serving a file (if non-zero size), file or directory pointed to by
     # symlink, or directory directly. If so, serve that file/directory
     # unmodified, and do not apply any further rewrite rules.

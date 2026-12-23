@@ -36,14 +36,14 @@
             parent::addInteger(self::DATE, 10);
         }
 
-        public function addMailToQueue(Swift_Message $mail)
+        public function addMailToQueue(\Symfony\Component\Mime\Email  $mail)
         {
             $insertion = new Insertion();
             $insertion->add(self::SUBJECT, $mail->getSubject());
             $insertion->add(self::FROM, serialize($mail->getFrom()));
             $insertion->add(self::TO, serialize($mail->getTo()));
             $insertion->add(self::MESSAGE, $mail->getBody());
-            $insertion->add(self::MESSAGE_HTML, serialize($mail->getChildren()));
+            $insertion->add(self::MESSAGE_HTML, serialize($mail->getHtmlBody()));
             $insertion->add(self::DATE, NOW);
             $insertion->add(self::SCOPE, framework\Context::getScope()->getID());
 
@@ -69,14 +69,15 @@
             {
                 while ($row = $res->getNextRow())
                 {
-                    require_once THEBUGGENIE_VENDOR_PATH . 'swiftmailer' . DS . 'swiftmailer' . DS . 'lib' . DS . 'swift_required.php';
-                    $message = Swift_Message::newInstance();
-                    $message->setSubject($row->get(self::SUBJECT));
-                    $message->setFrom(unserialize($row->get(self::FROM)));
-                    $message->setTo(unserialize($row->get(self::TO)));
-                    $message->setBody($row->get(self::MESSAGE));
-                    $message->setChildren(unserialize($row->get(self::MESSAGE_HTML)));
+										require_once THEBUGGENIE_VENDOR_PATH . 'symfony' . DS . 'mime' . DS . 'Address.php';
+										require_once THEBUGGENIE_VENDOR_PATH . 'symfony' . DS . 'mime' . DS . 'Email.php';
 
+										$address = new \Symfony\Component\Mime\Address(unserialize($row->get(self::FROM)), unserialize($row->get(self::TO)));
+										$message = new \Symfony\Component\Mime\Email();
+										$message->from($address);
+										$message->subject($row->get(self::SUBJECT));
+										$message->text($row->get(self::MESSAGE));
+										$message->html(unserialize($row->get(self::MESSAGE_HTML)));
                     $messages[$row->get(self::ID)] = $message;
                 }
             }

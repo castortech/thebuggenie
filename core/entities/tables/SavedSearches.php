@@ -57,7 +57,8 @@
             {
                 foreach ($res as $id => $search)
                 {
-                    if ($search->getUserID() == 0 && !$search->isPublic()) continue;
+                    if ($search->getUserID() == 0 ) continue;
+//                    if ($search->getUserID() == 0 && !$search->isPublic()) continue;
 
                     $retarr[($search->getUserID() != 0) ? 'user' : 'public'][$id] = $search;
                 }

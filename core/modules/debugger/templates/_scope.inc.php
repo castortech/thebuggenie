@@ -9,7 +9,7 @@
                         <td><b><?php echo $setting; ?>: </b></td>
                         <td>
                             <?php foreach ($setting_details as $uid => $setting): ?>
-                                <?php echo htmlspecialchars($setting); ?>&nbsp;<i style="color: #AAA;">(<?php echo (!$uid) ? 'default' : "uid {$uid}"; ?>)</i><br>
+                                <?php echo htmlspecialchars($setting ?? ''); ?>&nbsp;<i style="color: #AAA;">(<?php echo (!$uid) ? 'default' : "uid {$uid}"; ?>)</i><br>
                             <?php endforeach; ?>
                         </td>
                     </tr>

@@ -1,7 +1,7 @@
 <?php
 
     namespace thebuggenie\core\modules\main\cli;
-
+    
     /**
      * CLI command class, main -> install
      *
@@ -20,6 +20,7 @@
      */
     class Install extends \thebuggenie\core\framework\cli\Command
     {
+        public string $_b2db_config_file;
 
         protected function _setup()
         {

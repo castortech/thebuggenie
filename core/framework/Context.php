@@ -36,7 +36,7 @@ class Context
     const EXTERNAL_MODULES = 'external_modules';
 
     protected static $_environment = 2;
-    protected static $_debug_mode = true;
+    protected static $_debug_mode = false;
     protected static $debug_id = null;
     protected static $_configuration = null;
     protected static $_session_initialization_time = null;
@@ -817,7 +817,7 @@ class Context
         self::$_configuration = $configuration;
 
         self::$_debug_mode = self::$_configuration['core']['debug'];
-        
+
         $log_file = (isset(self::$_configuration['core']['log_file'])) ? self::$_configuration['core']['log_file'] : null;
         if($log_file)
         {
@@ -1803,14 +1803,14 @@ class Context
                 break;
             }
         }
-        
+
         // Prioritize self permission, if set
         $selfValue = self::checkPermission($module, $permission, $target_id, $uid, $gid, $team_ids);
         if (!is_null($selfValue))
         {
         	return $selfValue;
         }
-        
+
         // Search upward through parent hierarchy to find permission
         if ($key != 'config') {
             foreach (self::$_available_permission_paths[$key][$permission] as $parent_permission) {
@@ -2550,7 +2550,8 @@ class Context
         // Set up error and exception handling
         set_exception_handler([self::class, 'exceptionHandler']);
         set_error_handler([self::class, 'errorHandler']);
-        error_reporting(E_ALL | E_NOTICE | E_STRICT);
+//        error_reporting(E_ALL | E_NOTICE | E_STRICT);
+				error_reporting(E_ALL & ~E_DEPRECATED);
 
         if (PHP_VERSION_ID < 70100)
             die('This software requires PHP 7.1.0 or newer. Please upgrade to a newer version of php to use The Bug Genie.');

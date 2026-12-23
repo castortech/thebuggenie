@@ -53,6 +53,8 @@
         
         protected $_scoped = false;
 
+        protected array $_arguments = [];
+
         /**
          * Specifies whether the output should be colored or not.
          *
@@ -157,7 +159,7 @@
             }
             foreach (self::$_provided_arguments as $key => $value)
             {
-                $this->$key = $value;
+                $this->_arguments[$key] = $value;
             }
             $diff = array_diff(array_keys($this->_required_arguments), array_keys(self::$_named_arguments));
             if (count($diff))

@@ -267,7 +267,7 @@ if (!function_exists('geshi_highlight'))
     {
         defined('GESHI_ROOT') || define('GESHI_ROOT', THEBUGGENIE_CORE_PATH . 'geshi' . DS);
 
-        $geshi = new GeSHi($string, $language, $path);
+        $geshi = new GeSHi($string, $language, $path ?? '');
         $geshi->set_header_type(GESHI_HEADER_NONE);
 
         if ($return)

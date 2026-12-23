@@ -395,7 +395,7 @@
         {
             if ($this->hasRoute($name))
             {
-                if ($this->routes[$name][9]) 
+                if ($this->routes[$name][9])
                 {
                     Logging::log("Skipping overridden route {$name}", 'routing');
                     return;
@@ -871,6 +871,11 @@
             {
                 $params['csrf_token'] = Context::generateCSRFtoken();
             }
+
+            // if (!isset($params['project_key']))
+            // {
+            //     $params['project_key'] = \thebuggenie\core\framework\Context::getCurrentProject()->getKey();
+            // }
 
             // all params must be given
             foreach ($names as $tmp)

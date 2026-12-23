@@ -24,7 +24,8 @@ class Upgrade
     protected $upgrade_complete = false;
     protected $upgrade_options = [];
     protected $current_version;
-
+    protected bool $upgrade_available; // Declare it explicitly
+ 
     protected function cliEchoUpgradeTable($table, $time_warning = false)
     {
         if (!framework\Context::isCLI()) {
